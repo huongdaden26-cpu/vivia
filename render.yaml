@@ -1,0 +1,15 @@
+# Cấu hình triển khai VIVIA lên Render (gói miễn phí)
+services:
+  - type: web
+    name: vivia
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/meta
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: TZ
+        value: Asia/Ho_Chi_Minh
