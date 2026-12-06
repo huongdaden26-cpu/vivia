@@ -8,10 +8,10 @@ export function dashLayout({ area, nav, active, title, subtitle = '' }) {
   const app = freshApp();
   document.body.classList.remove('has-bottom-nav');
   setHTML(app, html`<div class="dash ${area}">
-    <aside class="dash-side" id="dash-side"><a class="logo" href="${area === 'hotel' ? '#/hd' : '#/admin'}"><span class="logo-mark">V</span><span>VIVIA<small>${area === 'hotel' ? 'HOTEL DASHBOARD' : 'ADMIN DASHBOARD'}</small></span></a>
-      ${area === 'hotel' ? html`<div class="small" style="padding:0 10px 12px;color:#fff"><b>${me.staff.hotel.name}</b><div class="xs" style="color:#9fb8bd">${me.staff.department_label}</div></div>` : html`<div class="small" style="padding:0 10px 12px;color:#fff"><div class="xs" style="color:#9fb8bd">${me.admin.role_label}</div></div>`}
+    <aside class="dash-side" id="dash-side"><a class="logo" href="${area === 'hotel' ? '#/hd' : '#/admin'}"><img class="logo-img" src="/img/logo-mark-light.png" alt=""><span><img class="logo-word" src="/img/logo-word-light.png" alt="VIVIA"><small>${area === 'hotel' ? 'HOTEL DASHBOARD' : 'ADMIN DASHBOARD'}</small></span></a>
+      ${area === 'hotel' ? html`<div class="small" style="padding:0 10px 12px;color:#fff"><b>${me.staff.hotel.name}</b><div class="xs" style="color:#CFC9B6">${me.staff.department_label}</div></div>` : html`<div class="small" style="padding:0 10px 12px;color:#fff"><div class="xs" style="color:#CFC9B6">${me.admin.role_label}</div></div>`}
       <nav>${nav.map((n) => (n.label ? html`<div class="nav-label">${n.label}</div>` : html`<a href="${n.href}" class="${active === n.key ? 'active' : ''}">${icon(n.icon)} ${n.text}${n.count ? html`<span class="count">${n.count}</span>` : ''}</a>`))}</nav>
-      <div class="side-foot"><a href="#/" style="color:#c8dade">${icon('eye', 'sm')} Xem website VIVIA</a>${state.meta?.demo_mode ? html`<div class="xs mt" style="color:#f5d38c">Dữ liệu DEMO · Thanh toán SANDBOX</div>` : ''}</div></aside>
+      <div class="side-foot"><a href="#/" style="color:#D9DED1">${icon('eye', 'sm')} Xem website VIVIA</a>${state.meta?.demo_mode ? html`<div class="xs mt" style="color:#E6D0A5">Dữ liệu DEMO · Thanh toán SANDBOX</div>` : ''}</div></aside>
     <div class="dash-main"><header class="dash-top"><button class="icon-btn dash-burger" data-side aria-label="Menu">${icon('menu')}</button>
       <div class="grow"><b>${title}</b>${subtitle ? html`<span class="small muted"> · ${subtitle}</span>` : ''}</div>
       ${area === 'hotel' ? html`<div class="menu-wrap"><button class="icon-btn" data-hnotif aria-label="Thông báo khách sạn">${icon('bell')}<span class="notif-dot" id="hn-dot" hidden></span></button><div class="dropdown" id="hn-dd" style="width:340px"></div></div>` : ''}

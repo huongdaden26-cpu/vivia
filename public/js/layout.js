@@ -11,7 +11,7 @@ export function siteLayout(active = '', { bottomNav = false } = {}) {
     ${state.meta?.demo_mode ? html`<div class="demo-banner">Bản trình diễn VIVIA: dữ liệu, đánh giá và giao dịch là <b>DEMO</b>; thanh toán chạy ở chế độ <b>SANDBOX</b> (không trừ tiền thật). <a href="#/page/demo">Tài khoản demo</a></div>` : ''}
     <header class="site-header"><div class="container">
       <button class="icon-btn burger" aria-label="Mở menu" data-burger>${icon('menu')}</button>
-      <a class="logo" href="#/" aria-label="VIVIA – Trang chủ"><span class="logo-mark">V</span>VIVIA</a>
+      <a class="logo" href="#/" aria-label="VIVIA – Trang chủ"><img class="logo-img" src="/img/logo-mark.png" alt=""><img class="logo-word" src="/img/logo-word.png" alt="VIVIA"></a>
       <nav class="main-nav" aria-label="Điều hướng chính">${NAV.map(([h, t, k]) => html`<a href="${h}" class="${active === k ? 'active' : ''} ${k === 'mystay' ? 'mystay-link' : ''}">${k === 'mystay' ? icon('sparkle', 'sm') : ''} ${t}</a>`)}
         ${!u ? html`<a class="show-sm" href="#/login">Đăng nhập</a><a class="show-sm" href="#/register">Đăng ký</a>` : ''}</nav>
       <div class="header-actions">
@@ -52,7 +52,7 @@ export async function logout() {
 function siteFooter() {
   const f = state.meta?.cms?.footer || {};
   return html`<footer class="site-footer"><div class="container"><div class="foot-grid">
-    <div><a class="logo" href="#/" style="color:#fff"><span class="logo-mark">V</span>VIVIA</a><p class="mt small">${f.about}</p>
+    <div><a class="logo logo-footer" href="#/" aria-label="VIVIA – Trang chủ"><img class="logo-img" src="/img/logo-mark-light.png" alt=""><img class="logo-word" src="/img/logo-word-light.png" alt="VIVIA"></a><p class="mt small">${f.about}</p>
       <div class="row small">${(f.socials || []).map((s) => html`<a href="${s.url}" style="display:inline">${s.name}</a>`)}</div></div>
     <div><h4>VIVIA</h4><a href="#/page/about">Giới thiệu VIVIA</a><a href="#/page/contact">Liên hệ</a><a href="#/support">Trung tâm hỗ trợ</a><a href="#/lookup">Tra cứu booking</a></div>
     <div><h4>Chính sách</h4><a href="#/page/terms">Điều khoản sử dụng</a><a href="#/page/privacy">Chính sách bảo mật</a><a href="#/page/booking-policy">Chính sách đặt & hủy phòng</a></div>
